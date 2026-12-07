@@ -8,30 +8,6 @@ using namespace std;
 
 class Solution {
   public:
-    void printGrid(vector<vector<int>> &grid) {
-        for (auto &v: grid) {
-            for (auto &x: v) cout << x << " ";
-            cout << endl;
-        }
-    }
-
-    void rotate(vector<vector<int>>& grid) {
-        int n = grid.size();
-        for (int i = 0; i < n; i++) {
-            for (int j = i + 1; j < n; j++) swap(grid[i][j], grid[j][i]);
-        }
-        for (int i = 0; i < n; i++) {
-            reverse(grid[i].begin(), grid[i].end());
-        }
-    }
-
-    void flip(vector<vector<int>>& grid) {
-        int n = grid.size();
-        for (int i = 0; i < n; i++) {
-            reverse(grid[i].begin(), grid[i].end());
-        }        
-    }
-
     vector<vector<int>> createGrid(unordered_map<int, unordered_set<int>> &umap) {
         int n = sqrt(umap.size());
 
