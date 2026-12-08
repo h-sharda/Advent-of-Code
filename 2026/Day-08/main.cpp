@@ -35,23 +35,31 @@ class Solution {
     }
 };
 
+class Input {
+  public:
+    Input(string &seed, int &start, int &len) {
+        string line;
+        getline(cin, line);
+        seed = line.substr(6);
+
+        start = 0;
+        getline(cin, line);
+        int i = 16, n = line.size();
+        while (i < n) start = start * 10 + line[i++] - '0';
+
+        len = 0;
+        getline(cin, line);
+        i = 17, n = line.size();
+        while (i < n) len = len * 10 + line[i++] - '0';
+    }
+};
+
 int main() {
     string seed;
-    int start = 0;
-    int len = 0;
+    int start, len;
+
+    Input(seed, start, len);
     
-    string line;
-    getline(cin, line);
-    seed = line.substr(6);
-
-    getline(cin, line);
-    int i = 16, n = line.size();
-    while (i < n) start = start * 10 + line[i++] - '0';
-
-    getline(cin, line);
-    i = 17, n = line.size();
-    while (i < n) len = len * 10 + line[i++] - '0';
-
     Solution obj;
     cout << "Part 1: " << obj.eval(seed, start, len) << endl;
     cout << "Part 2: " << obj.eval(seed, 100'000'000'000'000 + start, len) << endl;
